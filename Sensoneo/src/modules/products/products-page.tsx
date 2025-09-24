@@ -101,8 +101,12 @@ export function ProductsPage() {
 		queryFn: fetchUsers,
 	});
 
-	const companyList = companiesResponse?.data ?? [];
-	const userList = usersResponse?.data ?? [];
+	const companyList = useMemo(
+		() => companiesResponse?.data ?? [],
+		[companiesResponse]
+	);
+
+	const userList = useMemo(() => usersResponse?.data ?? [], [usersResponse]);
 
 	const companiesMap = useMemo(
 		() =>
